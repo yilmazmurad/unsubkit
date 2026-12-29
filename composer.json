@@ -1,0 +1,57 @@
+{
+    "name": "yilmazmurad/unsubkit",
+    "description": "Framework-agnostic PHP toolkit for RFC 8058 one-click unsubscribe and RFC 2369 List-Unsubscribe headers.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "rfc8058",
+        "rfc2369",
+        "unsubscribe",
+        "one-click",
+        "list-unsubscribe",
+        "email"
+    ],
+    "authors": [
+        {
+            "name": "Murat Yılmaz",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yilmazmurad\\Unsubkit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Yilmazmurad\\Unsubkit\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/unsubkit-audit"
+    ],
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "lint": "php-cs-fixer fix --dry-run --diff --using-cache=no"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
