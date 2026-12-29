@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Yilmazmurad\Unsubkit\Cli\AuditCli;
+
+$autoloadCandidates = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$loaded = false;
+foreach ($autoloadCandidates as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        $loaded = true;
+        break;
+    }
+}
+
+if (!$loaded) {
+    fwrite(STDERR, "Composer autoload not found. Run composer install.\n");
+    exit(2);
+}
+
+$stdin = STDIN;
+$stdout = STDOUT;
+$stderr = STDERR;
+
+exit((new AuditCli())->run($argv, $stdin, $stdout, $stderr));
